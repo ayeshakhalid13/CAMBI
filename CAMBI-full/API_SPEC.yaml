@@ -1,0 +1,418 @@
+openapi: 3.0.3
+info:
+  title: Competitor Intelligence API
+  version: "0.1.0"
+  description: >
+    REST API for the Competitor Intelligence SaaS platform. Paths marked
+    with `x-status: implemented` correspond to live routes in
+    competitor-intel/backend/app/api/v1/*.py. Paths marked
+    `x-status: planned` are carried over from the original AIH-16 design
+    draft (COMPETITOR_INTEL_API_SPEC.md) and describe the target surface
+    but have no route/handler yet.
+servers:
+  - url: /api/v1
+
+paths:
+  /auth/register:
+    post:
+      summary: Register a new user
+      x-status: implemented
+      x-source: competitor-intel/backend/app/api/v1/auth.py
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '400':
+          description: Email already registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/login:
+    post:
+      summary: Authenticate and receive a JWT access token
+      x-status: implemented
+      x-source: competitor-intel/backend/app/api/v1/auth.py
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              description: OAuth2 password grant form (username=email, password)
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              required: [username, password]
+      responses:
+        '200':
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '401':
+          description: Incorrect email or password
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /reports:
+    post:
+      summary: Request generation of a new report
+      x-status: implemented
+      x-source: competitor-intel/backend/app/api/v1/reports.py
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportCreate'
+      responses:
+        '201':
+          description: Report accepted for generation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportResponse'
+    get:
+      summary: List reports for the authenticated tenant
+      x-status: implemented
+      x-source: competitor-intel/backend/app/api/v1/reports.py
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, default: 1 }
+        - name: page_size
+          in: query
+          schema: { type: integer, default: 20 }
+      responses:
+        '200':
+          description: Paginated report list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportListResponse'
+
+  /reports/{report_id}:
+    get:
+      summary: Get a single report, including sections
+      x-status: implemented
+      x-source: competitor-intel/backend/app/api/v1/reports.py
+      parameters:
+        - $ref: '#/components/parameters/ReportId'
+      responses:
+        '200':
+          description: Full report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportResponse'
+        '404':
+          description: Report not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /reports/{report_id}/status:
+    get:
+      summary: Lightweight polling endpoint for report generation status
+      x-status: implemented
+      x-source: competitor-intel/backend/app/api/v1/reports.py
+      parameters:
+        - $ref: '#/components/parameters/ReportId'
+      responses:
+        '200':
+          description: Status snapshot
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportStatusResponse'
+
+  /reports/{report_id}/refresh:
+    post:
+      summary: Force regeneration of a report, bypassing cache
+      x-status: implemented
+      x-source: competitor-intel/backend/app/api/v1/reports.py
+      parameters:
+        - $ref: '#/components/parameters/ReportId'
+      responses:
+        '200':
+          description: Refresh triggered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportStatusResponse'
+
+  /reports/{report_id}/versions:
+    get:
+      summary: List historical version snapshots of a report
+      x-status: implemented
+      x-source: competitor-intel/backend/app/api/v1/reports.py
+      parameters:
+        - $ref: '#/components/parameters/ReportId'
+      responses:
+        '200':
+          description: Version history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportVersionResponse'
+
+  /reports/{report_id}/cache:
+    delete:
+      summary: Invalidate cached report output
+      x-status: implemented
+      x-source: competitor-intel/backend/app/api/v1/reports.py
+      parameters:
+        - $ref: '#/components/parameters/ReportId'
+      responses:
+        '200':
+          description: Cache info after invalidation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportCacheInfo'
+
+  # ---------------------------------------------------------------------
+  # Planned surface below (design draft carried over from AIH-16;
+  # competitors.py currently only registers an empty router with no
+  # handlers — treat these as not-yet-implemented).
+  # ---------------------------------------------------------------------
+  /auth/refresh:
+    post:
+      summary: Refresh an access token using a refresh token
+      x-status: planned
+      responses:
+        '200': { description: New access token }
+
+  /auth/logout:
+    post:
+      summary: Invalidate the current session
+      x-status: planned
+      responses:
+        '204': { description: No content }
+
+  /competitors:
+    get:
+      summary: List competitors for the authenticated tenant
+      x-status: planned
+      responses:
+        '200': { description: Paginated competitor list }
+    post:
+      summary: Add a competitor to track
+      x-status: planned
+      responses:
+        '201': { description: Competitor created }
+
+  /competitors/{id}:
+    get:
+      summary: Get a single competitor
+      x-status: planned
+      responses:
+        '200': { description: Competitor }
+    patch:
+      summary: Update a competitor
+      x-status: planned
+      responses:
+        '200': { description: Updated competitor }
+    delete:
+      summary: Remove a tracked competitor
+      x-status: planned
+      responses:
+        '204': { description: No content }
+
+  /analytics/dashboard:
+    get:
+      summary: Aggregated dashboard metrics
+      x-status: planned
+      responses:
+        '200': { description: Dashboard payload }
+
+  /analytics/competitor-trends:
+    get:
+      summary: Time-series trend data across tracked competitors
+      x-status: planned
+      responses:
+        '200': { description: Trend series }
+
+  /webhooks:
+    get:
+      summary: List registered webhooks
+      x-status: planned
+      responses:
+        '200': { description: Webhook list }
+    post:
+      summary: Register a webhook
+      x-status: planned
+      responses:
+        '201': { description: Webhook created }
+
+  /webhooks/{id}:
+    delete:
+      summary: Remove a webhook
+      x-status: planned
+      responses:
+        '204': { description: No content }
+
+  /account:
+    get:
+      summary: Get the authenticated tenant's account info
+      x-status: planned
+      responses:
+        '200': { description: Account }
+
+  /account/usage:
+    get:
+      summary: Get current billing-period usage
+      x-status: planned
+      responses:
+        '200': { description: Usage }
+
+components:
+  parameters:
+    ReportId:
+      name: report_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string }
+        full_name: { type: string, nullable: true }
+
+    TokenResponse:
+      type: object
+      properties:
+        access_token: { type: string }
+        token_type: { type: string, default: bearer }
+
+    ErrorResponse:
+      type: object
+      description: >
+        Actual runtime error shape (see app/main.py exception handlers).
+        Flat, not nested — differs from the nested {error:{code,message,...}}
+        shape in the original AIH-16 draft; treat this flat shape as
+        authoritative until the API is revised.
+      properties:
+        error:
+          type: string
+
+    ReportCreate:
+      type: object
+      required: [title, report_type, competitor_ids, date_from, date_to]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 255 }
+        report_type:
+          type: string
+          enum: [pricing, market, competitive, comprehensive]
+        competitor_ids:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items: { type: string, format: uuid }
+        date_from: { type: string, format: date }
+        date_to: { type: string, format: date }
+        parameters: { type: object }
+        force_refresh: { type: boolean, default: false }
+
+    ReportSectionResponse:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        section_type: { type: string }
+        title: { type: string }
+        content: { type: string, nullable: true }
+        data: { type: object }
+        order_index: { type: integer }
+
+    ReportVersionResponse:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        version_number: { type: integer }
+        snapshot: { type: object }
+        change_summary: { type: string, nullable: true }
+        created_at: { type: string, format: date-time }
+
+    ReportResponse:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        report_type: { type: string }
+        status: { type: string }
+        summary: { type: string, nullable: true }
+        competitor_ids:
+          type: array
+          items: { type: string, format: uuid }
+        date_from: { type: string, format: date, nullable: true }
+        date_to: { type: string, format: date, nullable: true }
+        version: { type: integer, default: 1 }
+        error_count: { type: integer, default: 0 }
+        processing_time_ms: { type: number, nullable: true }
+        completed_at: { type: string, format: date-time, nullable: true }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        sections:
+          type: array
+          items: { $ref: '#/components/schemas/ReportSectionResponse' }
+
+    ReportListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/ReportResponse' }
+        total: { type: integer }
+        page: { type: integer }
+        page_size: { type: integer }
+
+    ReportStatusResponse:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        status: { type: string }
+        version: { type: integer }
+        error_count: { type: integer }
+        processing_time_ms: { type: number, nullable: true }
+        completed_at: { type: string, format: date-time, nullable: true }
+
+    ReportCacheInfo:
+      type: object
+      properties:
+        cache_hit: { type: boolean }
+        cache_key: { type: string }
+        ttl_seconds: { type: integer, nullable: true }
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - bearerAuth: []

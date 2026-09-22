@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "competitor-intel-scraper"
+version = "0.1.0"
+description = "Competitor intelligence data collection using Scrapy with adapter pattern"
+requires-python = ">=3.11"
+dependencies = [
+    "scrapy>=2.11",
+    "w3lib>=2.1",
+    "itemloaders>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-scrapy",
+]

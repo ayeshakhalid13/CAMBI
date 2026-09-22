@@ -1,0 +1,327 @@
+{
+  "timestamp": "2026-09-04T00:21:25.402495",
+  "summary": {
+    "total_tasks": 30,
+    "passed": 30,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "assessment": "PASS"
+  },
+  "metrics": {
+    "avg_quality_score": 0.914,
+    "avg_correctness": 1.0,
+    "avg_completeness": 1.0,
+    "avg_evidence_quality": 1.0,
+    "latency_pass_rate": 1.0,
+    "cost_pass_rate": 1.0
+  },
+  "thresholds": {
+    "min_quality_score": 0.7,
+    "latency_max": 60.0,
+    "cost_max": 0.5,
+    "min_pass_rate": 0.8
+  },
+  "task_details": [
+    {
+      "task_id": "bench_001",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_002",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_003",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_004",
+      "quality_score": 0.925,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_005",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_006",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_007",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_008",
+      "quality_score": 0.895,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_009",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_010",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_011",
+      "quality_score": 0.94,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_012",
+      "quality_score": 0.895,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_013",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_014",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_015",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_016",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_017",
+      "quality_score": 0.94,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_018",
+      "quality_score": 0.925,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_019",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_020",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_021",
+      "quality_score": 0.925,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_022",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_023",
+      "quality_score": 0.925,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_024",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_025",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_026",
+      "quality_score": 0.88,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_027",
+      "quality_score": 0.94,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_028",
+      "quality_score": 0.94,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_029",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    },
+    {
+      "task_id": "bench_030",
+      "quality_score": 0.91,
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "evidence_quality": 1.0,
+      "latency_pass": true,
+      "cost_pass": true,
+      "overall_pass": true
+    }
+  ],
+  "failures": []
+}

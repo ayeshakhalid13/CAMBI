@@ -1,0 +1,200 @@
+{
+  "batch": [
+    {
+      "title": "Chief Operating Officer",
+      "role": "coo",
+      "icon": "briefcase",
+      "reports_to": "ceo",
+      "prompt_marker": "1.1"
+    },
+    {
+      "title": "Chief Financial Officer",
+      "role": "cfo",
+      "icon": "coin",
+      "reports_to": "ceo",
+      "prompt_marker": "1.2"
+    },
+    {
+      "title": "Chief of Staff",
+      "role": "chief-of-staff",
+      "icon": "star",
+      "reports_to": "ceo",
+      "prompt_marker": "1.3"
+    },
+    {
+      "title": "Program Manager",
+      "role": "program-manager",
+      "icon": "chart",
+      "reports_to": "coo",
+      "prompt_marker": "2.1"
+    },
+    {
+      "title": "Delivery Manager",
+      "role": "delivery-manager",
+      "icon": "checkmark",
+      "reports_to": "coo",
+      "prompt_marker": "2.2"
+    },
+    {
+      "title": "Risk Auditor",
+      "role": "risk-auditor",
+      "icon": "shield",
+      "reports_to": "coo",
+      "prompt_marker": "2.3"
+    },
+    {
+      "title": "Solutions Architect",
+      "role": "solutions-architect",
+      "icon": "box",
+      "reports_to": "cto",
+      "prompt_marker": "3.1"
+    },
+    {
+      "title": "Technical Lead",
+      "role": "tech-lead",
+      "icon": "code",
+      "reports_to": "cto",
+      "prompt_marker": "3.2"
+    },
+    {
+      "title": "Backend Engineer",
+      "role": "backend-engineer",
+      "icon": "database",
+      "reports_to": "tech-lead",
+      "prompt_marker": "3.3"
+    },
+    {
+      "title": "Frontend Engineer",
+      "role": "frontend-engineer",
+      "icon": "palette",
+      "reports_to": "tech-lead",
+      "prompt_marker": "3.4"
+    },
+    {
+      "title": "DevOps Engineer",
+      "role": "devops-engineer",
+      "icon": "server",
+      "reports_to": "tech-lead",
+      "prompt_marker": "3.5"
+    },
+    {
+      "title": "QA Engineer",
+      "role": "qa-engineer",
+      "icon": "test-tube",
+      "reports_to": "tech-lead",
+      "prompt_marker": "3.6"
+    },
+    {
+      "title": "AI Architect",
+      "role": "ai-architect",
+      "icon": "lightbulb",
+      "reports_to": "ai-director",
+      "prompt_marker": "4.1"
+    },
+    {
+      "title": "Prompt Engineer",
+      "role": "prompt-engineer",
+      "icon": "message",
+      "reports_to": "ai-architect",
+      "prompt_marker": "4.2"
+    },
+    {
+      "title": "Evaluation Engineer",
+      "role": "eval-engineer",
+      "icon": "graph",
+      "reports_to": "ai-architect",
+      "prompt_marker": "4.3"
+    },
+    {
+      "title": "Safety Auditor",
+      "role": "safety-auditor",
+      "icon": "lock",
+      "reports_to": "ai-architect",
+      "prompt_marker": "4.4"
+    },
+    {
+      "title": "Market Research Analyst",
+      "role": "market-research",
+      "icon": "search",
+      "reports_to": "cro",
+      "prompt_marker": "5.1"
+    },
+    {
+      "title": "Proposal Writer",
+      "role": "proposal-writer",
+      "icon": "document",
+      "reports_to": "cro",
+      "prompt_marker": "5.2"
+    },
+    {
+      "title": "Sales Strategist",
+      "role": "sales-strategist",
+      "icon": "target",
+      "reports_to": "cro",
+      "prompt_marker": "5.3"
+    },
+    {
+      "title": "Presentation Specialist",
+      "role": "presentation-specialist",
+      "icon": "presentation",
+      "reports_to": "cmo",
+      "prompt_marker": "6.1"
+    },
+    {
+      "title": "Technical Writer",
+      "role": "technical-writer",
+      "icon": "book",
+      "reports_to": "cmo",
+      "prompt_marker": "6.2"
+    },
+    {
+      "title": "Documentation Manager",
+      "role": "docs-manager",
+      "icon": "library",
+      "reports_to": "cmo",
+      "prompt_marker": "6.3"
+    },
+    {
+      "title": "Research Director",
+      "role": "research-director",
+      "icon": "microscope",
+      "reports_to": "vp-research",
+      "prompt_marker": "7.1"
+    },
+    {
+      "title": "Technical Researcher",
+      "role": "tech-researcher",
+      "icon": "flask",
+      "reports_to": "research-director",
+      "prompt_marker": "7.2"
+    },
+    {
+      "title": "Business Researcher",
+      "role": "business-researcher",
+      "icon": "briefcase",
+      "reports_to": "research-director",
+      "prompt_marker": "7.3"
+    },
+    {
+      "title": "Executive Assistant",
+      "role": "exec-assistant",
+      "icon": "person",
+      "reports_to": "chief-of-staff",
+      "prompt_marker": "8.1"
+    },
+    {
+      "title": "Calendar Manager",
+      "role": "calendar-manager",
+      "icon": "calendar",
+      "reports_to": "exec-assistant",
+      "prompt_marker": "8.2"
+    },
+    {
+      "title": "Knowledge Manager",
+      "role": "knowledge-manager",
+      "icon": "brain",
+      "reports_to": "chief-of-staff",
+      "prompt_marker": "8.3"
+    }
+  ]
+}

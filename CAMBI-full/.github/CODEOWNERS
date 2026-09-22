@@ -1,0 +1,13 @@
+# ============================================================
+# CODEOWNERS — Required reviewers per area
+# ============================================================
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default: DevOps Engineer owns CI/CD and infrastructure
+.github/ @devops-engineer
+Dockerfile* @devops-engineer
+docker-compose*.yml @devops-engineer
+
+# App code: Backend team
+app/ @backend-team
+scripts/ @backend-team

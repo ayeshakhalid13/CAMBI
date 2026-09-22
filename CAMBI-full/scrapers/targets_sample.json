@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Slack",
+    "pricing_url": "https://slack.com/pricing",
+    "careers_url": "https://slack.com/careers",
+    "news_feed_url": "https://slack.com/blog",
+    "news_keywords": ["slack"],
+    "location": "San Francisco"
+  },
+  {
+    "name": "Notion",
+    "pricing_url": "https://www.notion.so/pricing",
+    "careers_url": "https://www.notion.so/careers",
+    "news_feed_url": "https://www.notion.so/blog",
+    "news_keywords": ["notion"],
+    "location": "New York"
+  },
+  {
+    "name": "Asana",
+    "pricing_url": "https://asana.com/pricing",
+    "careers_url": "https://asana.com/careers",
+    "news_feed_url": "https://asana.com/blog",
+    "news_keywords": ["asana"],
+    "location": "San Francisco"
+  }
+]

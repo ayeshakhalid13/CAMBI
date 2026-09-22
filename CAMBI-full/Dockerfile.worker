@@ -1,0 +1,54 @@
+# ============================================================
+# Competitor Intelligence SaaS — Celery Worker
+# ============================================================
+# Same base as API, different entrypoint
+# ============================================================
+
+# --- Build stage ---
+FROM python:3.12-slim AS builder
+
+WORKDIR /build
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project
+
+# --- Production stage ---
+FROM python:3.12-slim AS production
+
+RUN groupadd -r appuser && useradd -r -g appuser -d /app -s /sbin/nologin appuser
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq5 \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /build/.venv /app/.venv
+ENV PATH="/app/.venv/bin:$PATH" \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+COPY app/ ./app/
+COPY scripts/ ./scripts/
+
+# Worker health: check that worker is responding to control commands
+HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
+    CMD celery -A app.celery inspect ping --timeout 5 || exit 1
+
+USER appuser
+
+# Default concurrency — override via ECS task definition
+ENV CELERY_CONCURRENCY=4
+
+CMD ["celery", "-A", "app.celery", "worker", \
+     "--loglevel=info", \
+     "--concurrency=${CELERY_CONCURRENCY}", \
+     "--max-tasks-per-child=1000", \
+     "-O", "fair"]
